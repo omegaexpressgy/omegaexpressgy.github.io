@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Track your package | Omega Express</title>
+<meta name="description" content="Track your Omega Express package from New York to Guyana. Enter your tracking number to see where it is and when it will be ready for pickup.">
+<meta name="theme-color" content="#0e5c3c">
+<link rel="icon" href="assets/logo.png">
+<link rel="apple-touch-icon" href="assets/logo.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--g:#0e5c3c;--g2:#0a4a30;--o:#d9731a;--ink:#1d2a25;--mut:#5d6b66;--line:#e2e9e6;--bg:#fff;--soft:#f4f8f6}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;font:16px/1.55 Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg)}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;line-height:1.1;margin:0 0 .4em}
+a{color:var(--g)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+header{background:#fff;border-bottom:4px solid var(--o)}
+header .wrap{display:flex;align-items:center;gap:14px;padding:12px 18px;flex-wrap:wrap}
+header img{height:64px}
+header b{font-family:"Inter Tight";font-size:24px;color:var(--g);display:block;line-height:1}
+header span{color:var(--o);font-weight:600;font-size:14px}
+header nav{margin-left:auto;display:flex;gap:16px;font-weight:600;font-size:15px}
+header nav a{text-decoration:none}
+.hero{background:var(--g);color:#fff}
+.hero .wrap{display:grid;gap:28px;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));padding:40px 18px 48px;align-items:start}
+.hero h1{font-size:clamp(32px,6vw,50px);color:#fff}
+.hero p{color:#d3e6de;margin:0 0 18px;max-width:34em}
+form{display:flex;gap:10px;flex-wrap:wrap}
+input{flex:1 1 220px;font:inherit;font-size:18px;padding:14px 16px;border:0;border-radius:12px;min-height:54px;color:var(--ink)}
+button{font:inherit;font-weight:700;font-size:17px;padding:14px 22px;border:0;border-radius:12px;background:var(--o);color:#fff;min-height:54px;cursor:pointer}
+input:focus,button:focus-visible{outline:3px solid #f6c48f;outline-offset:2px}
+.result{background:#fff;color:var(--ink);border-radius:18px;padding:22px;min-height:200px}
+.result .mut{color:var(--mut)}
+.trk{font-family:ui-monospace,Menlo,monospace;font-weight:700;font-size:18px;overflow-wrap:anywhere}
+.eta{background:#fff3e6;border-left:4px solid var(--o);padding:10px 14px;border-radius:8px;margin:12px 0 16px;font-weight:600}
+.steps{list-style:none;margin:0;padding:0}
+.steps li{display:grid;grid-template-columns:34px 1fr;gap:12px;padding-bottom:16px;position:relative}
+.steps li::before{content:"";position:absolute;left:16px;top:32px;bottom:0;width:2px;background:var(--line)}
+.steps li:last-child::before{display:none}
+.dot{width:34px;height:34px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-weight:700;color:var(--mut)}
+.done .dot{background:var(--g);border-color:var(--g);color:#fff}
+.now .dot{background:var(--o);border-color:var(--o);color:#fff}
+.todo{opacity:.5}
+.steps b{display:block}.steps small{color:var(--mut)}
+section.info{padding:44px 0}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.card{background:var(--soft);border-radius:16px;padding:20px}
+.card h3{color:var(--g)}
+.addr{font-weight:600;white-space:pre-line}
+table{width:100%;border-collapse:collapse}
+td{padding:7px 0;border-bottom:1px solid var(--line)}td:last-child{text-align:right;font-weight:700}
+footer{background:var(--g2);color:#cfe3dc;padding:22px 0;font-size:14px}
+.copy{font:inherit;font-size:14px;padding:6px 12px;min-height:36px;background:var(--g);border-radius:8px;margin-top:8px}
+@media(max-width:600px){header nav{display:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><img src="assets/logo.png" alt="Omega Express"><div><b>Omega Express</b><span>Shipping from New York to Guyana</span></div>
+<nav><a href="#track">Track</a><a href="#ship">Ship with us</a><a href="#rates">Rates</a><a href="#contact">Contact</a></nav></div></header>
+
+<div class="hero" id="track"><div class="wrap">
+ <div>
+  <h1>Where is my package?</h1>
+  <p>Enter the tracking number from your online order (Amazon, Shein, FedEx, UPS, USPS and others) to see where it is and when it will be ready for pickup.</p>
+  <form id="f"><input id="q" placeholder="Tracking number" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Tracking number"><button>Track</button></form>
+  <p id="upd" style="font-size:14px;margin-top:14px"></p>
+ </div>
+ <div class="result" id="r" aria-live="polite"><p class="mut">Your package's progress will show here.</p></div>
+</div></div>
+
+<section class="info"><div class="wrap grid">
+ <div class="card" id="ship"><h3>Ship to our New York address</h3>
+  <p>When you shop online, use this as your shipping address. Put your full name on line 1.</p>
+  <p class="addr" id="ny">Your Name - Omega Express
+146-19 228th St
+Springfield Gardens, NY 11413
++1 (862) 405-2942</p>
+  <button class="copy" id="cp">Copy address</button>
+ </div>
+ <div class="card" id="rates"><h3>Rates per package</h3>
+  <table>
+   <tr><td>Less than 1 lb</td><td>US$4</td></tr>
+   <tr><td>1 to 3 lb</td><td>US$10</td></tr>
+   <tr><td>4 to 6 lb</td><td>US$25</td></tr>
+   <tr><td>7 to 10 lb</td><td>US$30</td></tr>
+   <tr><td>11 to 15 lb</td><td>US$35</td></tr>
+   <tr><td>Over 15 lb</td><td>US$2.40 per lb</td></tr>
+  </table>
+  <p class="mut" style="font-size:14px;margin-bottom:0">Local duties, handling and clearing fees are added at pickup.</p>
+ </div>
+ <div class="card" id="contact"><h3>Pick up in Georgetown</h3>
+  <p class="addr">57 4th Street, Alberttown
+Georgetown, Guyana</p>
+  <p>We'll message you on WhatsApp or email when your package is ready.</p>
+  <p>Questions? Call or WhatsApp <a href="https://wa.me/18624052942">+1 (862) 405-2942</a><br>Email <a href="mailto:express@omegagy.com">express@omegagy.com</a></p>
+ </div>
+</div></section>
+
+<footer><div class="wrap">© Omega Express · New York to Guyana</div></footer>
+
+<script>
+{
+const ST=[['Received in New York','Your package arrived at our New York warehouse.'],['Departed New York','On its way to Guyana.'],['Landed in Guyana','Arrived in Georgetown and going through customs.'],['Ready for pickup','Come and collect it at our Alberttown office.'],['Picked up','Collected. Thank you for shipping with Omega Express!']];
+const $=i=>document.getElementById(i);
+const key=t=>String(t).toUpperCase().replace(/[^A-Z0-9]/g,'');
+const fmt=s=>s?new Date(s).toLocaleDateString([], {weekday:'short',month:'short',day:'numeric'}):'';
+let data=null;
+const load=fetch('data/status.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{data=d;if(d.updated)$('upd').textContent='Last updated '+new Date(d.updated).toLocaleString([], {month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})}).catch(()=>{$('upd').textContent='Tracking is temporarily unavailable. Please try again soon.'});
+async function hash(k){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('omega:'+k));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('').slice(0,24)}
+function show(t,v){const r=$('r');r.replaceChildren();
+ const h=document.createElement('div');h.className='trk';h.textContent=t;r.append(h);
+ if(!v){const p=document.createElement('p');p.className='mut';p.textContent="We haven't received a package with this number yet. Packages appear here once our New York warehouse checks them in, usually within a day of delivery. Check the number and try again later.";r.append(p);return}
+ const [cur,eta,...when]=v;
+ if(eta&&cur<3){const e=document.createElement('div');e.className='eta';e.textContent='Expected ready for pickup: '+fmt(eta+'T12:00:00');r.append(e)}
+ const ol=document.createElement('ol');ol.className='steps';
+ ST.forEach(([n,d],i)=>{const li=document.createElement('li');const fin=i<cur||(i===cur&&i===4);li.className=fin?'done':i===cur?'now':'todo';
+  const dot=document.createElement('span');dot.className='dot';dot.textContent=fin?'✓':i+1;
+  const tx=document.createElement('div');const b=document.createElement('b');b.textContent=n;const s=document.createElement('small');s.textContent=i<=cur?(when[i]?fmt(when[i])+' · ':'')+(i===cur?d:''):'';
+  tx.append(b,s);li.append(dot,tx);ol.append(li)});
+ r.append(ol)}
+$('f').addEventListener('submit',async e=>{e.preventDefault();const t=$('q').value.trim();if(!t)return;await load;if(!data)return;
+ const k=key(t);show(t,data.items[await hash(k)]);history.replaceState(null,'','#'+encodeURIComponent(k))});
+$('cp').onclick=async()=>{try{await navigator.clipboard.writeText($('ny').textContent);$('cp').textContent='Copied'}catch(e){}};
+const h0=decodeURIComponent(location.hash.slice(1));if(h0&&!['track','ship','rates','contact'].includes(h0)){$('q').value=h0;$('f').requestSubmit()}
+}
+</script>
+</body>
+</html>
