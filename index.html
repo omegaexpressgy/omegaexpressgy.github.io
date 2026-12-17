@@ -115,7 +115,7 @@ function show(t,v){const r=$('r');r.replaceChildren();
  const h=document.createElement('div');h.className='trk';h.textContent=t;r.append(h);
  if(!v){const p=document.createElement('p');p.className='mut';p.textContent="We haven't received a package with this number yet. Packages appear here once our New York warehouse checks them in, usually within a day of delivery. Check the number and try again later.";r.append(p);return}
  const [cur,eta,...when]=v;const late=when[5]===1;
- if(late&&cur<3){const e=document.createElement('div');e.className='eta';e.style.borderLeftColor='#b3261e';e.textContent='Delayed: this shipment is running late. We will update the expected pickup date as soon as we hear from our New York team.';r.append(e)}
+ if(late&&cur<3){const e=document.createElement('div');e.className='eta';e.style.borderLeftColor='#b3261e';e.textContent=eta?'This shipment was delayed. New expected pickup date: '+fmt(eta+'T12:00:00'):'Delayed: this shipment is running late. We will update the expected pickup date as soon as we hear from our New York team.';r.append(e)}
  else if(eta&&cur<3){const e=document.createElement('div');e.className='eta';e.textContent='Expected ready for pickup: '+fmt(eta+'T12:00:00');r.append(e)}
  const ol=document.createElement('ol');ol.className='steps';
  ST.forEach(([n,d],i)=>{const li=document.createElement('li');const fin=i<cur||(i===cur&&i===4);li.className=fin?'done':i===cur?'now':'todo';
