@@ -102,6 +102,7 @@ Springfield Gardens, NY 11413
   <p class="addr">57 4th Street, Alberttown
 Georgetown, Guyana</p>
   <p>We'll message you on WhatsApp or email when your package is ready.</p>
+  <p><b>We also deliver:</b> free in Georgetown, G$1,000 to the East Bank up to Diamond. Ask us when your package is ready.</p>
   <p>Questions? Call or WhatsApp <a href="https://wa.me/5927482222">+592 748 2222</a><br>Email <a href="mailto:express@omegagy.com">express@omegagy.com</a></p>
  </div>
 </div></section>
@@ -120,13 +121,13 @@ async function hash(k){const b=await crypto.subtle.digest('SHA-256',new TextEnco
 function show(t,v){const r=$('r');r.replaceChildren();
  const h=document.createElement('div');h.className='trk';h.textContent=t;r.append(h);
  if(!v){const p=document.createElement('p');p.className='mut';p.textContent="We haven't received a package with this number yet. Packages appear here once our New York warehouse checks them in, usually within a day of delivery. Check the number and try again later.";r.append(p);return}
- const [cur,eta,...when]=v;const late=when[5]===1;
+ const [cur,eta,...when]=v;const late=when[5]===1,dlv=when[6]===1;
  if(late&&cur<3){const e=document.createElement('div');e.className='eta';e.style.borderLeftColor='#b3261e';e.textContent=eta?'This shipment was delayed. New expected pickup date: '+fmt(eta+'T12:00:00'):'Delayed: this shipment is running late. We will update the expected pickup date as soon as we hear from our New York team.';r.append(e)}
  else if(eta&&cur<3){const e=document.createElement('div');e.className='eta';e.textContent='Expected ready for pickup: '+fmt(eta+'T12:00:00');r.append(e)}
  const ol=document.createElement('ol');ol.className='steps';
  ST.forEach(([n,d],i)=>{const li=document.createElement('li');const fin=i<cur||(i===cur&&i===4);li.className=fin?'done':i===cur?'now':'todo';
   const dot=document.createElement('span');dot.className='dot';dot.textContent=fin?'✓':i+1;
-  const tx=document.createElement('div');const b=document.createElement('b');b.textContent=n;const s=document.createElement('small');s.textContent=i<=cur?(when[i]?fmt(when[i])+' · ':'')+(i===cur?d:''):'';
+  const tx=document.createElement('div');const b=document.createElement('b');b.textContent=i===4&&dlv?'Delivered':n;const s=document.createElement('small');s.textContent=i<=cur?(when[i]?fmt(when[i])+' · ':'')+(i===cur?(i===4&&dlv?'Delivered to you. Thank you for shipping with Omega Express!':d):''):'';
   tx.append(b,s);li.append(dot,tx);ol.append(li)});
  r.append(ol)}
 $('f').addEventListener('submit',async e=>{e.preventDefault();const t=$('q').value.trim();if(!t)return;await load;if(!data)return;
@@ -136,8 +137,8 @@ const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 let mine=null;
 function showList(){const r=$('r');r.replaceChildren();const h=document.createElement('div');h.className='trk';h.textContent=(mine.n?'Hi '+mine.n+', ':'')+mine.p.length+' package'+(mine.p.length===1?'':'s');r.append(h);
  if(!mine.p.length){const p=document.createElement('p');p.className='mut';p.textContent='No packages recorded for you yet.';r.append(p);return}
- const ul=document.createElement('ul');ul.className='plist';for(const [t,st,eta,late] of mine.p){const li=document.createElement('li'),b=document.createElement('button'),c=document.createElement('code'),sp=document.createElement('span');
-  c.textContent=t.toUpperCase();sp.textContent=SN[st+1]+(late&&st<3?' · delayed':eta&&st>=0&&st<3?' · ready '+fmt(eta+'T12:00:00'):'');b.append(c,sp);
+ const ul=document.createElement('ul');ul.className='plist';for(const [t,st,eta,late,,dl] of mine.p){const li=document.createElement('li'),b=document.createElement('button'),c=document.createElement('code'),sp=document.createElement('span');
+  c.textContent=t.toUpperCase();sp.textContent=(st===4&&dl?'Delivered':SN[st+1])+(late&&st<3?' · delayed':eta&&st>=0&&st<3?' · ready '+fmt(eta+'T12:00:00'):'');b.append(c,sp);
   b.onclick=async()=>{const v=data.items[await hash(key(t))];show(t,st<0?null:v);const k=document.createElement('button');k.className='back';k.textContent='← All my packages';k.onclick=showList;$('r').prepend(k);if(st<0){const p=$('r').querySelector('p.mut');if(p)p.textContent='On the way to our New York warehouse. It will show here once they check it in.'}};li.append(b);ul.append(li)}r.append(ul)}
 $('fa').addEventListener('submit',async e=>{e.preventDefault();let a=$('qa').value.toUpperCase().replace(/[^A-Z0-9]/g,'');const d4=$('qp').value.replace(/\D/g,'');if(!a||d4.length!==4){$('r').textContent='Enter your customer number and the last 4 digits of your phone.';return}
  if(/^\d+$/.test(a))a='OMX'+a;await load;if(!data)return;$('r').textContent='Looking up your packages…';
